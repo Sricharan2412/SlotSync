@@ -2,48 +2,111 @@
 
 Create a signup list in seconds and share it with a link.
 
-Built with plain Node.js, **PostgreSQL**, and vanilla HTML/CSS/JavaScript.
-It's ready for free hosting on **Render** (app) + **Neon** (database).
+**🌐 Live demo: <https://slotsync-cc2h.onrender.com>**
 
-Dependencies:
+> The demo runs on free hosting. If nobody has used it for a while, the
+> first visit can take about a minute while the server wakes up.
 
-- **pg**, to talk to PostgreSQL.
-- **pdfkit** and **fontkit**, for the "Download PDF" export.
+## Overview
 
-Everything else uses built-in features.
+SlotSync is a simple web app for organizing anything with limited spots, such
+as a football match, a study group or an event:
 
-## Requirements
+1. Create a list with a title, a description and an optional capacity.
+2. Share its link.
+3. People join with just their name. Once the list is full, newcomers go on a
+   waitlist and move up automatically when someone leaves.
 
-- Node.js **20.12 or newer**. `package.json` allows versions 20.12 up to (but
-  not including) 27.
-- A **PostgreSQL** database. The easiest is a free [Neon](https://neon.com)
-  database (see [Free hosting](#free-hosting-render--neon)). A local
+Everyone viewing the list sees changes instantly, without refreshing.
+
+## Features
+
+- **Shareable lists:** each list gets its own unique link, with no sign-up or
+  login needed.
+- **Capacity and waitlist:** shows "3 / 5 spots filled". When the list is
+  full, people join a waitlist in order of arrival.
+- **Automatic promotion:** when a confirmed person leaves, the first person on
+  the waitlist gets their spot.
+- **Your own entry:** each browser is remembered, so you can rename or remove
+  only your own entry. Double-clicking **Join** never creates duplicates.
+- **Safe under pressure:** database transactions make sure many people joining
+  at the same moment can never overfill a list.
+- **Live updates:** joins, leaves, name changes and promotions appear for
+  everyone instantly, with a 🟢 Live / 🟠 Reconnecting indicator and automatic
+  reconnection.
+- **Exports:**
+  - **Copy for WhatsApp:** a neatly numbered text version of the list.
+  - **Download CSV:** opens in Excel or Google Sheets.
+  - **Download PDF:** works across multiple pages and supports Hindi and
+    Tamil names.
+- **Mobile-friendly and accessible:** responsive layout, keyboard focus,
+  screen-reader messages and readable contrast.
+
+## Technologies used
+
+| Part           | Technology                                                    |
+| -------------- | ------------------------------------------------------------- |
+| Server         | Node.js (built-in `http` module, no framework)                |
+| Database       | PostgreSQL, using the `pg` package (hosted on Neon)           |
+| Frontend       | Plain HTML, CSS and JavaScript (no frontend libraries)        |
+| Live updates   | Server-Sent Events (the browser's built-in `EventSource`)     |
+| PDF export     | `pdfkit` and `fontkit`, with Noto Sans fonts                  |
+| Hosting        | Render (web app) and Neon (database), both on free plans      |
+
+## Run it locally
+
+### What you need
+
+- [Node.js](https://nodejs.org) **20.12 or newer**. `package.json` allows
+  versions 20.12 up to (but not including) 27. Check your version with
+  `node -v`.
+- A **PostgreSQL** database. The easiest option is a free
+  [Neon](https://neon.com) database (see
+  [Step 1 of Free hosting](#step-1-create-the-neon-database)). A local
   PostgreSQL install also works.
 
-## Run it
+### Steps
 
-1. Install the dependencies (once):
+1. **Download the code** and open a terminal in the `SlotSync` folder.
+
+2. **Install the dependencies** (only needed once):
 
    ```bash
    npm install
    ```
 
-2. Tell the app where the database is:
-   - Copy `.env.example` to a new file called `.env`.
-   - Put your connection string after `DATABASE_URL=`.
-   - `.env` is git-ignored, so your password stays on your computer.
+3. **Create your private `.env` file:**
+   - Copy `.env.example` to a new file named `.env` in the same folder.
+   - Paste your database connection string after `DATABASE_URL=`, like this:
 
-3. Start the server:
+     ```text
+     DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+     ```
+
+4. **Start the app:**
 
    ```bash
    npm start        # same as: node server.js
    ```
 
+5. **Open <http://localhost:3000>** in your browser. The first time it starts,
+   the app creates its database tables (`lists` and `participants`)
+   automatically.
+
 > Windows tip: if PowerShell says "running scripts is disabled", use
 > `npm.cmd install` and `npm.cmd start` instead.
 
-Then open <http://localhost:3000>. On the first start the app creates its
-tables (`lists` and `participants`) automatically.
+> 🔒 **Keep `DATABASE_URL` private.** It contains your database password, so
+> it belongs **only** in your private `.env` file (or in your hosting
+> provider's secret environment settings).
+>
+> - **Never share it.** Don't commit it to GitHub, paste it into chats,
+>   screenshots or issues, or put it in `.env.example`.
+> - `.env` is already listed in `.gitignore`, so Git ignores it. Still run
+>   `git status` before pushing to make sure it isn't listed.
+> - If it ever leaks, reset the database password in Neon right away.
+
+To stop the server, press `Ctrl+C` in the terminal.
 
 If `DATABASE_URL` is missing or wrong, the server stops with a clear message
 such as `Could not start SlotSync: DATABASE_URL is not set…`. It never prints
