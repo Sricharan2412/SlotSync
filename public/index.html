@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SlotSync: create a signup list in seconds and share it with one link.">
+  <meta name="theme-color" content="#4f46e5">
+  <title>SlotSync</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="SlotSync home">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Slot<span class="logo-accent">Sync</span></span>
+      </a>
+      <a href="/" id="new-list-link" class="btn btn-secondary btn-small">+ New list</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Home view: create a new list -->
+    <section id="home-view" hidden>
+      <div class="home-grid">
+        <div class="hero">
+          <p class="eyebrow">Free · No accounts needed</p>
+          <h1>Signup lists, <span class="highlight">sorted.</span></h1>
+          <p class="lead">
+            SlotSync lets you create a signup list in seconds and share it with one link.
+            People add their name, spots fill up in order, and a waitlist takes over when
+            the list is full. Everyone sees changes live.
+          </p>
+          <ul class="features">
+            <li>
+              <span class="feature-icon" aria-hidden="true">🔗</span>
+              <span><strong>One shareable link</strong>No app or account needed to join.</span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">⏳</span>
+              <span><strong>Automatic waitlist</strong>First come, first served. Moves up when a spot opens.</span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">⚡</span>
+              <span><strong>Live updates</strong>New names appear instantly for everyone.</span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">📤</span>
+              <span><strong>Easy exports</strong>WhatsApp text, CSV and PDF.</span>
+            </li>
+          </ul>
+          <a href="#create-form" class="btn btn-large hero-cta">Create a list ↓</a>
+        </div>
+
+        <div class="home-panel">
+          <form id="create-form" class="card card-raised" novalidate aria-labelledby="create-title">
+            <h2 id="create-title">Create a signup list</h2>
+            <p class="muted">It takes less than a minute.</p>
+
+            <label for="title">Title <span class="required" aria-hidden="true">*</span></label>
+            <input id="title" name="title" type="text" maxlength="100" required
+                   aria-describedby="form-error" placeholder="e.g. Saturday Beach Cleanup">
+
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="1000"
+                      placeholder="What is this list for? Add time, place, details..."></textarea>
+
+            <label for="capacity">Capacity <span class="optional">(optional)</span></label>
+            <input id="capacity" name="capacity" type="number" min="1" max="10000" step="1"
+                   inputmode="numeric" placeholder="e.g. 20" aria-describedby="capacity-hint">
+            <p id="capacity-hint" class="hint">Leave empty for unlimited spots. When a list is full, new people join the waitlist.</p>
+
+            <p id="form-error" class="message error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-block btn-large">Create list</button>
+          </form>
+
+          <!-- Shown after a list is created -->
+          <div id="created" class="card card-raised created" hidden>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2 id="created-title" tabindex="-1">Your list is ready! 🎉</h2>
+            <p class="muted">Share this link so people can join:</p>
+            <div class="share-row">
+              <input id="share-link" type="text" readonly aria-label="Shareable link">
+              <button id="copy-btn" type="button" class="btn">Copy</button>
+            </div>
+            <div class="button-row">
+              <a id="open-link" href="#" class="btn btn-secondary">Open list →</a>
+              <a href="/" class="btn btn-ghost">Create another</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">How it works</h2>
+        <ol class="steps-list">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Create</h3>
+            <p>Give your list a title, some details and an optional number of spots.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Share</h3>
+            <p>Send the link to your class group, club or team chat.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Track</h3>
+            <p>Watch names arrive live, then export the final list.</p>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- List view: shown at /list/<id> -->
+    <section id="list-view" hidden>
+      <div class="card list-header">
+        <div class="list-header-top">
+          <p class="eyebrow">Signup list</p>
+          <p id="live-status" class="live" role="status">Connecting…</p>
+        </div>
+        <h1 id="list-title"></h1>
+        <p id="list-description" class="description"></p>
+
+        <div class="capacity">
+          <div class="capacity-row">
+            <p id="list-capacity" class="capacity-label"></p>
+            <span id="capacity-chip" class="chip"></span>
+          </div>
+          <div id="capacity-meter" class="meter" aria-hidden="true">
+            <div id="capacity-bar" class="meter-bar"></div>
+          </div>
+        </div>
+
+        <div class="share-box">
+          <label for="list-share-link" class="share-label">Share this list</label>
+          <div class="share-row">
+            <input id="list-share-link" type="text" readonly>
+            <button id="list-copy-btn" type="button" class="btn">Copy link</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join / my entry -->
+      <div id="join-card" class="card">
+        <p id="join-message" class="message" role="status" hidden></p>
+
+        <form id="join-form" novalidate>
+          <h2>Join this list</h2>
+          <p id="join-hint" class="muted"></p>
+          <label for="join-name">Your name</label>
+          <div class="input-row">
+            <input id="join-name" type="text" maxlength="50" autocomplete="name"
+                   placeholder="e.g. Priya" required>
+            <button type="submit" class="btn">Join List</button>
+          </div>
+        </form>
+
+        <div id="my-entry" class="my-entry" hidden>
+          <div class="my-entry-head">
+            <h2>Your spot</h2>
+            <span id="my-badge" class="chip"></span>
+          </div>
+          <p id="my-status"></p>
+          <form id="edit-form" novalidate>
+            <label for="edit-name">Change your name</label>
+            <div class="input-row">
+              <input id="edit-name" type="text" maxlength="50" autocomplete="name" required>
+              <button type="submit" class="btn btn-secondary">Save</button>
+            </div>
+          </form>
+          <div class="leave-row">
+            <button id="leave-btn" type="button" class="btn btn-danger">Leave list</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Participants -->
+      <div class="people-grid">
+        <section id="confirmed-card" class="card people-card confirmed-card" aria-labelledby="confirmed-heading">
+          <h2 id="confirmed-heading">
+            <span class="status-dot" aria-hidden="true"></span>
+            Confirmed
+            <span id="confirmed-count" class="count"></span>
+          </h2>
+          <ol id="confirmed-list" class="people"></ol>
+          <div id="confirmed-empty" class="empty">
+            <span class="empty-icon" aria-hidden="true">🙋</span>
+            <p><strong>No one has joined yet.</strong></p>
+            <p class="muted">Be the first! Add your name above.</p>
+          </div>
+        </section>
+
+        <section id="waitlist-card" class="card people-card waitlist-card" aria-labelledby="waitlist-heading">
+          <h2 id="waitlist-heading">
+            <span class="status-dot" aria-hidden="true"></span>
+            Waitlist
+            <span id="waitlist-count" class="count"></span>
+          </h2>
+          <ol id="waitlist-list" class="people"></ol>
+          <div id="waitlist-empty" class="empty">
+            <span class="empty-icon" aria-hidden="true">☕</span>
+            <p><strong>No one is waiting.</strong></p>
+            <p class="muted">When the list is full, new people queue here and move up automatically.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Exports -->
+      <div id="export-card" class="card">
+        <h2>Export</h2>
+        <p class="muted">Share or save the current list.</p>
+        <div class="export-buttons">
+          <button id="whatsapp-btn" type="button" class="btn btn-secondary btn-icon">Copy for WhatsApp</button>
+          <button id="csv-btn" type="button" class="btn btn-secondary btn-icon">Download CSV</button>
+          <button id="pdf-btn" type="button" class="btn btn-secondary btn-icon">Download PDF</button>
+        </div>
+        <p id="export-message" class="message" role="status" hidden></p>
+        <button id="print-btn" type="button" class="btn btn-icon" hidden>Print / Save as PDF</button>
+      </div>
+    </section>
+
+    <!-- Error view: list not found etc. -->
+    <section id="error-view" hidden>
+      <div class="card card-raised error-card">
+        <span class="empty-icon" aria-hidden="true">🔍</span>
+        <h1>List not found</h1>
+        <p id="error-message" class="muted">This link may be wrong or the list no longer exists.</p>
+        <a href="/" class="btn">Create a new list</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>SlotSync · Built with Node.js, PostgreSQL and vanilla JavaScript</p>
+  </footer>
+
+  <noscript><p class="noscript">SlotSync needs JavaScript turned on.</p></noscript>
+  <script src="/app.js"></script>
+</body>
+</html>
